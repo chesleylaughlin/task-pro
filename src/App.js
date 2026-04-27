@@ -1,25 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from "react";
+import Board from "./components/Board";
+import TaskInput from "./components/TaskInput";
+import "./App.css";
 
-function App() {
+const initialData = {
+  todo: [],
+  progress: [],
+  done: []
+};
+
+export default function App() {
+  const [data, setData] = useState(() => {
+    const saved = localStorage.getItem("tasks");
+    return saved ? JSON.parse(saved) : initialData;
+  });
+
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(data));
+  }, [data]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <h1>⚡ Task Pro</h1>
+
+      <input
+        className="search"
+        placeholder="Search tasks..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <TaskInput setData={setData} />
+      <Board data={data} setData={setData} search={search} />
     </div>
   );
 }
-
-export default App;

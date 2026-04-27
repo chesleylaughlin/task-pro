@@ -1,38 +1,80 @@
-.App {
+body {
+  background: radial-gradient(circle at top, #0a0f1a, #05070f);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.app {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+h1 {
+  color: #00ff88;
+  text-shadow: 0 0 20px #00ff88;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.search {
+  padding: 12px;
+  width: 320px;
+  margin: 15px;
+  border-radius: 8px;
+  border: none;
+  background: #1a1f35;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.input-row input {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #1a1f35;
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+button {
+  background: linear-gradient(45deg, #00ff88, #00cc66);
+  border: none;
+  padding: 12px 20px;
+  margin-left: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.board {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+}
+
+.column {
+  width: 300px;
+  background: #141a2e;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 0 20px rgba(0,255,136,0.1);
+}
+
+.column h2 {
+  color: #00ff88;
+}
+
+.task {
+  background: #1f2645;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.task.high {
+  box-shadow: 0 0 15px #ff0033;
+}
+
+.task.medium {
+  box-shadow: 0 0 12px #ffaa00;
+}
+
+.overdue {
+  border: 2px solid red;
 }
